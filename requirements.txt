@@ -1,0 +1,11 @@
+tensorflow
+keras
+opencv-python
+fastapi
+uvicorn
+numpy
+pandas
+scikit-learn
+pillow
+matplotlib
+python-dotenv
