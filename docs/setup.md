@@ -6,8 +6,8 @@ This document explains how to set up the environment for the **Emotion-Aware Mus
 
 ## 1. Environment Setup
 
-- Python 3.10+  
-- Node.js 18+  
+- Python 3.10+
+- Node.js 18+
 - Recommended: Google Colab for ML work, local Node for frontend
 
 ### Python
@@ -15,5 +15,4 @@ This document explains how to set up the environment for the **Emotion-Aware Mus
 pip install -r requirements.txt
 
 
-cd frontend
-npm install
+
