@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App background */
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #c084fc, #a855f7, #7c3aed, #6366f1);
+  background-attachment: fixed;
+  background-size: cover;
+  color: white;
+}
+
+/* Typography enhancements */
+h1, h2, h3, .text-xl, .text-2xl {
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.text-xl {
+  font-size: 1.35rem; /* slightly bigger */
+}
+
+.text-2xl {
+  font-size: 1.75rem;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.25s ease-in-out;
+}
+
+/* Custom scrollbar for laptop */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #a855f7, #7c3aed);
+  border-radius: 10px;
+}
