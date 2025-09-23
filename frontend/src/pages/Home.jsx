@@ -2,7 +2,7 @@ import CameraFeed from "../components/CameraFeed";
 import EmotionDisplay from "../components/EmotionDisplay";
 import MusicPlayer from "../components/MusicPlayer";
 
-export default function Home() {
+export default function Home({ prediction, setPrediction }) {
   return (
     <div className="w-full h-[calc(100vh-80px)] grid grid-cols-[40%_60%] gap-x-6 gap-y-8 p-8 bg-[#2B1B17]">
       
@@ -10,7 +10,7 @@ export default function Home() {
       <div className="bg-gradient-to-br from-[#6E1F1F] to-[#4A1C14] 
         rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.6)] 
         p-6 border border-[#FFD700]/30 flex flex-col justify-between">
-        <CameraFeed />
+        <CameraFeed onPrediction={setPrediction} />
       </div>
 
       {/* Right column split into Emotion + Recommended Songs (60%) */}
@@ -20,7 +20,7 @@ export default function Home() {
         <div className="bg-gradient-to-br from-[#6E1F1F] to-[#4A1C14] 
           rounded-2xl shadow-[0_8px_24px_rgba(0,0,0,0.6)] 
           p-6 border border-[#FFD700]/30 flex flex-col justify-center flex-[0.4]">
-          <EmotionDisplay />
+          <EmotionDisplay prediction={prediction} />
         </div>
 
         {/* Recommended Songs Section */}

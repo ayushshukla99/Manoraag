@@ -78,9 +78,11 @@ html, body {
   cursor: pointer;
   font-weight: 600;
   transition: color 0.3s ease, transform 0.2s ease, text-shadow 0.2s ease;
-  color: rgba(255,255,255,0.9);
+  color: #FFD95D; /* ✨ vibrant golden base */
   font-family: "Josefin Sans", sans-serif;
+  text-shadow: 0 0 8px rgba(255, 217, 93, 0.4); /* subtle golden glow */
 }
+
 .navbar-links li:hover {
   color: #FFD95D;
   transform: scale(1.03);
@@ -332,39 +334,478 @@ html, body {
   align-items: center;
 }
 
-/* Player Controls */
-.player-controls {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- MusicSection / Music player styles (final) ---------- */
+
+.music-container {
+  flex: 1;                 /* fill parent column */
+  width: 100%;
+  height: 100%;
+  background: rgba(20, 20, 40, 0.8);
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
   display: flex;
-  gap: 1rem;
-  margin-bottom: 0.8rem;
-}
-.player-controls button {
-  background: linear-gradient(135deg, #FFD95D, #FFCC70);
-  color: #1a1533;
-  border: none;
-  padding: 0.7rem 1.2rem;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1.1rem;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-.player-controls button:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 18px rgba(255, 217, 93, 0.4);
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;        /* inner scrolling handled on songs list */
 }
 
-/* Progress Bar */
-.progress-bar {
-  width: 100%;
-  height: 10px;
-  background: rgba(255, 255, 255, 0.08);
+/* heading */
+.music-heading {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  text-align: left;
+  color: #FFD95D;
+}
+
+/* songs list: scrollable area so the now-playing bar remains visible */
+.songs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 8px; /* room for scrollbar */
+  margin-bottom: 12px;
+}
+
+/* each song row */
+.song-card {
+  display: flex;
+  flex-direction: row;   /* ensure thumbnail left, info right */
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
   border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  min-height: 56px;
+}
+
+/* hover glow */
+.song-card:hover {
+  background: rgba(255, 217, 93, 0.06);
+  box-shadow: 0 6px 18px rgba(163,107,255,0.06), 0 0 18px rgba(255,217,93,0.06);
+  transform: translateY(-2px);
+}
+
+/* active/current playing highlight */
+.song-card.active {
+  background: linear-gradient(90deg, rgba(255,217,93,0.06), rgba(163,107,255,0.03));
+  border: 1px solid rgba(255,217,93,0.16);
+  box-shadow: 0 8px 24px rgba(255,217,93,0.06);
+}
+
+/* thumbnail sizing */
+.thumbnail {
+  width: 72px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* song info area must be allowed to shrink so text doesn't wrap under thumbnail */
+.song-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;         /* critical for text truncation in flex */
   overflow: hidden;
-  position: relative;
 }
-.progress {
-  width: 40%;
-  height: 100%;
-  background: linear-gradient(90deg, #FFD95D, #FFCC70);
-  box-shadow: 0 0 14px rgba(255, 217, 93, 0.35);
+
+/* title and artist */
+.song-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin: 0;
+  color: #FFD95D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+.song-artist {
+  font-size: 0.82rem;
+  margin: 0;
+  color: #d6d6d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Now playing wrapper — pinned to bottom of music container when content scrolls */
+.now-playing-wrapper {
+  position: sticky;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(10,10,20,0.00), rgba(10,10,20,0.02));
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+/* Now playing container */
+.now-playing {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.45);
+}
+
+/* thumb inside now playing */
+.now-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* title/artist in now playing */
+.now-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #FFD95D;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.now-artist {
+  font-size: 0.85rem;
+  color: #d0d0d0;
+  margin: 0 0 8px 0;
+}
+
+/* progress input range styling (modern) */
+.progress-bar[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* track */
+.progress-bar[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+}
+
+/* thumb */
+.progress-bar[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#FFD95D,#FFCC70);
+  box-shadow: 0 0 10px rgba(255,217,93,0.6);
+  margin-top: -3px;
+}
+
+/* fallback for firefox */
+.progress-bar[type="range"]::-moz-range-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 6px;
+}
+.progress-bar[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(90deg,#FFD95D,#FFCC70);
+  box-shadow: 0 0 10px rgba(255,217,93,0.6);
+}
+
+/* controls on now playing */
+.controls-btn {
+  background: linear-gradient(135deg,#FFD95D,#FFCC70);
+  border: none;
+  color: #1a1533;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.controls-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(255,217,93,0.16);
+}
+
+/* small responsiveness: reduce thumbnail & font on narrow widths */
+@media (max-width: 900px) {
+  .thumbnail { width: 64px; height: 48px; }
+  .now-thumb { width: 56px; height: 56px; }
+  .music-heading { font-size: 1.2rem; }
+}
+
+.music-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab-btn {
+  background: rgba(255,255,255,0.05);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #ddd;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.tab-btn.active {
+  background: linear-gradient(135deg,#FFD95D,#FFCC70);
+  color: #1a1533;
+  font-weight: 600;
+}
+
+.heart-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #aaa;
+  transition: transform 0.2s, color 0.2s;
+}
+.heart-btn:hover {
+  transform: scale(1.2);
+}
+.heart-btn.liked {
+  color: #ff4d6d;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #bbb;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* --- Stylish Playback Buttons --- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctrl-btn {
+  background: linear-gradient(145deg, #2d2d44, #1c1c2b);
+  border: none;
+  color: #f1f1f1;
+  font-size: 1.4rem;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ctrl-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.6), inset 0 2px 6px rgba(255,255,255,0.1);
+}
+
+.play-btn {
+  background: linear-gradient(145deg, #ffcc70, #ff8c00);
+  color: #222;
+  font-size: 1.6rem;
+  padding: 12px 16px;
+  box-shadow: 0 6px 12px rgba(255,140,0,0.4);
+}
+
+.play-btn:hover {
+  box-shadow: 0 8px 16px rgba(255,140,0,0.6);
+}
+
+/* --- Stylish Progress Bar --- */
+.styled-bar {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ff8c00, #ffcc70);
+  outline: none;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: height 0.2s;
+}
+
+.styled-bar:hover {
+  height: 8px;
+}
+
+/* Thumb */
+.styled-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #ff8c00;
+  box-shadow: 0 0 6px #ffcc70;
+  cursor: pointer;
+}
+
+.styled-bar::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #ff8c00;
+  box-shadow: 0 0 6px #ffcc70;
+  cursor: pointer;
+}
+
+
+
+
+
+
+/* =============== About & Settings Common Styles =============== */
+.as-container {
+  padding: 40px;
+  color: #f9f9f9;
+  font-family: 'Segoe UI', sans-serif;
+  background: rgba(255, 255, 255, 0.05); /* 🔥 subtle glass effect */
+  border: 1px solid rgba(255, 215, 0, 0.3); /* golden glow border */
+  border-radius: 16px;
+  margin: 30px auto;
+  max-width: 900px;
+  backdrop-filter: blur(10px); /* glassmorphism */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Title and Subtitles */
+.as-title {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #ffd700; /* Golden highlight */
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+}
+
+.as-subtitle {
+  font-size: 1.5rem;
+  margin: 25px 0 12px;
+  color: #ffcc33;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+  padding-bottom: 5px;
+}
+
+/* Paragraph Text */
+.as-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #f5f5f5;
+  margin-bottom: 18px;
+  text-align: justify;
+}
+
+/* Developer Section */
+.as-developer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 215, 0, 0.3);
+  font-size: 1.1rem;
+  text-align: center;
+}
+.as-developer a {
+  color: #ffd700;
+  text-decoration: none;
+}
+.as-developer a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.as-btn {
+  margin: 10px 12px 20px 0;
+  padding: 12px 22px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+}
+
+/* Primary Button (gold theme) */
+.as-btn-primary {
+  background: linear-gradient(135deg, #ffd700, #ffb400);
+  color: #1a1a1a;
+}
+.as-btn-primary:hover {
+  background: linear-gradient(135deg, #ffb400, #ff9900);
+  transform: scale(1.05);
+}
+
+/* Secondary Button (glass effect) */
+.as-btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f9f9f9;
+  border: 1px solid rgba(255, 215, 0, 0.4);
+}
+.as-btn-secondary:hover {
+  background: rgba(255, 215, 0, 0.2);
+  transform: scale(1.05);
+}
+
+.golden-text {
+  font-weight: bold;
+  background: linear-gradient(90deg, #ffd700, #ffb700, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.golden-pulse {
+  font-weight: bold;
+  background: linear-gradient(90deg, #ffd700, #ffb700, #ffcc33);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 6px rgba(255, 215, 0, 0.7),
+               0 0 12px rgba(255, 215, 0, 0.6),
+               0 0 18px rgba(255, 223, 0, 0.5);
+  animation: goldenPulse 2.5s infinite ease-in-out;
+}
+
