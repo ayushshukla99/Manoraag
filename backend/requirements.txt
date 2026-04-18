@@ -1,8 +1,11 @@
-fastapi
-uvicorn[standard]
-python-dotenv
-requests
-spotipy
 tensorflow
+keras
+opencv-python
+fastapi
+uvicorn
 numpy
-pydantic
+pandas
+scikit-learn
+pillow
+matplotlib
+python-dotenv
